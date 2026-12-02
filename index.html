@@ -3,72 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>今天去哪？— 天氣心情決策器</title>
+  <title>今天去哪？— 天氣心情決策器 v2.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #f5f0e7;
-      --ink: #20201d;
+      --paper: #f4efe4;
+      --ink: #1d1d1a;
       --orange: #f15b36;
       --blue: #a9dce1;
-      --line: #20201d;
-      --muted: #716f67;
+      --butter: #f7d86e;
+      --mint: #c7e6c9;
+      --muted: #67645c;
       --card: #fffaf1;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--paper);
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(29, 29, 26, 0.11) 1px, transparent 1px);
+      background-size: 22px 22px;
       color: var(--ink);
-      font-family: "Noto Sans TC", "PingFang TC", sans-serif;
+      font-family: "Space Grotesk", "Noto Sans TC", "PingFang TC", sans-serif;
     }
     button, input, textarea, select { font: inherit; }
     button { cursor: pointer; }
-    .wrap { max-width: 1180px; margin: auto; padding: 24px; }
+    .wrap { max-width: 1180px; margin: auto; padding: 20px 24px 40px; }
+
+    /* Header */
     header {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      border-bottom: 2px solid var(--ink); padding-bottom: 14px;
-      font-size: 13px; font-weight: 800; letter-spacing: .08em;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      border: 2px solid var(--ink); background: var(--card); padding: 12px 18px;
+      box-shadow: 4px 4px 0 var(--ink);
+      font-size: 13px; font-weight: 800; letter-spacing: .06em;
     }
-    .brand { display: flex; gap: 9px; align-items: center; }
+    .brand { display: flex; gap: 10px; align-items: center; }
     .brand-mark {
-      display: grid; place-items: center; width: 30px; height: 30px;
-      background: var(--orange); border-radius: 50%; color: white;
-      font-size: 19px; transform: rotate(-12deg);
+      display: grid; place-items: center; width: 32px; height: 32px;
+      background: var(--orange); border: 2px solid var(--ink); border-radius: 50%;
+      color: white; font-size: 18px; font-weight: 900; transform: rotate(-10deg);
     }
-    .header-actions { display: flex; align-items: center; gap: 14px; }
-    .top-note { color: var(--muted); }
+    .brand-sub { color: var(--muted); font-size: 11px; font-weight: 700; display: block; letter-spacing: .12em; }
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .version-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1.5px solid var(--ink); background: var(--butter); color: var(--ink);
+      padding: 7px 12px; font-size: 12px; font-weight: 900;
+      box-shadow: 2px 2px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+    }
+    .version-btn:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #1e9e5a;
+      border: 1px solid var(--ink); display: inline-block;
+    }
     .outline-btn {
       border: 1.5px solid var(--ink); background: var(--card); color: var(--ink);
       padding: 8px 14px; font-size: 13px; font-weight: 800;
-      box-shadow: 2px 2px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+      box-shadow: 2px 2px 0 var(--ink); transition: transform .12s, box-shadow .12s, background .12s;
     }
-    .outline-btn:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .outline-btn:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); background: var(--paper); }
     .outline-btn.active { background: var(--blue); }
+
+    /* Hero */
     .hero {
-      display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px;
-      padding: 46px 0 34px; align-items: end;
+      display: grid; grid-template-columns: 1.2fr .8fr; gap: 36px;
+      padding: 44px 0 32px; align-items: center;
     }
-    .eyebrow { color: var(--orange); font-weight: 900; letter-spacing: .12em; font-size: 13px; }
+    .eyebrow {
+      display: inline-block; color: var(--orange); font-weight: 900;
+      letter-spacing: .14em; font-size: 12px; text-transform: uppercase;
+    }
+    .hero-tag-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .issue-chip {
+      border: 1.5px solid var(--ink); background: var(--blue); padding: 3px 10px;
+      font-size: 11px; font-weight: 900; letter-spacing: .08em;
+    }
     h1 {
-      font-size: clamp(52px, 9vw, 106px); line-height: .96;
-      letter-spacing: -.08em; margin: 14px 0 18px;
+      font-size: clamp(54px, 8.5vw, 104px); line-height: .95;
+      letter-spacing: -.06em; margin: 14px 0 18px;
     }
-    h1 span { color: var(--orange); }
-    .intro { max-width: 460px; line-height: 1.8; margin: 0; }
+    h1 span { color: var(--orange); text-shadow: 3px 3px 0 var(--ink); }
+    .intro { max-width: 500px; line-height: 1.85; margin: 0; font-size: 15px; color: #35342f; }
+
+    .hero-visual {
+      position: relative; justify-self: end; width: min(100%, 320px); padding: 14px;
+    }
     .hero-sticker {
-      justify-self: end; width: min(100%, 300px); aspect-ratio: 1;
-      border: 2px solid var(--ink); border-radius: 50%; overflow: hidden;
-      position: relative; transform: rotate(7deg); background: var(--blue);
+      width: 100%; aspect-ratio: 1; border: 2.5px solid var(--ink); border-radius: 50%;
+      overflow: hidden; position: relative; transform: rotate(5deg); background: var(--blue);
+      box-shadow: 8px 8px 0 var(--ink);
     }
     .hero-sticker img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .sticker-text {
-      position: absolute; left: 10px; bottom: 12px; background: var(--orange);
-      color: white; padding: 9px 14px; font-weight: 900; transform: rotate(-8deg);
+      position: absolute; left: 0; bottom: 18px; z-index: 2;
+      background: var(--orange); color: white; border: 2px solid var(--ink);
+      padding: 9px 16px; font-weight: 900; font-size: 14px; letter-spacing: .04em;
+      transform: rotate(-6deg); box-shadow: 3px 3px 0 var(--ink);
     }
+    .sticker-top {
+      position: absolute; right: 4px; top: 8px; z-index: 2;
+      background: var(--butter); color: var(--ink); border: 2px solid var(--ink);
+      padding: 6px 12px; font-weight: 900; font-size: 11px; letter-spacing: .08em;
+      transform: rotate(8deg); box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* Marquee strip */
+    .ticker {
+      border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
+      overflow: hidden; white-space: nowrap; padding: 9px 0; margin-bottom: 24px;
+      font-size: 12px; font-weight: 800; letter-spacing: .12em;
+    }
+    .ticker-track {
+      display: inline-block; padding-left: 100%; animation: ticker 28s linear infinite;
+    }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    .ticker span { color: var(--butter); margin: 0 12px; }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Filter Panel */
     .panel {
-      border: 2px solid var(--ink); padding: 23px;
+      border: 2.5px solid var(--ink); padding: 24px;
       display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 22px;
-      align-items: end; background: var(--card);
+      align-items: end; background: var(--card); box-shadow: 6px 6px 0 var(--ink);
     }
     .field-label {
       display: block; font-size: 12px; font-weight: 900;
@@ -76,81 +136,112 @@
     }
     .weather-options, .moods, .check-pills { display: flex; flex-wrap: wrap; gap: 7px; }
     .pill {
-      border: 1.5px solid var(--ink); background: transparent;
-      padding: 8px 11px; border-radius: 99px; font-size: 13px; color: var(--ink);
+      border: 1.5px solid var(--ink); background: var(--paper);
+      padding: 8px 12px; border-radius: 99px; font-size: 13px; font-weight: 700; color: var(--ink);
+      transition: transform .1s, background .12s, color .12s;
     }
+    .pill:hover { transform: translateY(-1px); background: var(--blue); }
     .pill.active { color: white; background: var(--ink); }
-    .budget-row { display: flex; justify-content: space-between; font-size: 13px; }
-    input[type="range"] { width: 100%; accent-color: var(--orange); }
-    .go {
-      border: 0; background: var(--orange); color: white; padding: 15px 20px;
-      font-weight: 900; min-width: 142px; box-shadow: 4px 4px 0 var(--ink);
-      transition: transform .15s, box-shadow .15s;
+    .budget-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    input[type="range"] {
+      width: 100%; accent-color: var(--orange); height: 8px; cursor: pointer;
     }
-    .go:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+    .go {
+      border: 2px solid var(--ink); background: var(--orange); color: white; padding: 16px 22px;
+      font-weight: 900; font-size: 15px; min-width: 150px; box-shadow: 4px 4px 0 var(--ink);
+      transition: transform .12s, box-shadow .12s, background .12s;
+    }
+    .go:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); background: #e14b27; }
+    .go:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+
+    /* Results */
     .results-head {
       display: flex; justify-content: space-between; align-items: end; gap: 16px;
-      margin: 46px 0 18px; border-bottom: 2px solid var(--ink); padding-bottom: 12px;
+      margin: 46px 0 18px; border-bottom: 2.5px solid var(--ink); padding-bottom: 12px;
     }
     h2 { margin: 0; font-size: 30px; letter-spacing: -.04em; }
     .results-head-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .results-head p { margin: 0; color: var(--muted); font-size: 13px; }
-    .result-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 20px; }
+    .results-head p { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+
+    .result-grid { display: grid; grid-template-columns: 1.32fr .68fr; gap: 22px; align-items: start; }
     .main-card, .side-card {
-      border: 2px solid var(--ink); background: var(--card); position: relative;
+      border: 2.5px solid var(--ink); background: var(--card); position: relative;
+      box-shadow: 6px 6px 0 var(--ink);
     }
-    .main-image { height: 340px; position: relative; overflow: hidden; background: var(--blue); }
+    .card-pop { animation: cardPop .32s cubic-bezier(.2, .85, .35, 1.15); }
+    @keyframes cardPop {
+      0% { transform: translateY(8px) scale(0.985); opacity: .7; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .main-image { height: 340px; position: relative; overflow: hidden; background: var(--blue); border-bottom: 2px solid var(--ink); }
     .main-image img, .side-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .side-image img { object-position: center 75%; filter: saturate(1.06) contrast(1.03); }
+    .side-image img { object-position: center 75%; filter: saturate(1.06) contrast(1.04); }
     .number {
       position: absolute; top: 14px; left: 14px; background: var(--orange);
-      color: white; font-weight: 900; padding: 8px 11px; transform: rotate(-4deg);
+      color: white; border: 2px solid var(--ink); font-weight: 900; font-size: 12px;
+      padding: 7px 12px; transform: rotate(-3deg); box-shadow: 3px 3px 0 var(--ink);
+    }
+    .cost-stamp {
+      position: absolute; bottom: 14px; right: 14px; background: var(--butter);
+      color: var(--ink); border: 2px solid var(--ink); font-weight: 900; font-size: 13px;
+      padding: 6px 12px; box-shadow: 3px 3px 0 var(--ink);
     }
     .main-copy { padding: 22px 24px 24px; }
-    .main-copy h3 { font-size: 38px; margin: 5px 0 8px; letter-spacing: -.06em; }
-    .meta { color: var(--muted); font-size: 13px; }
-    .triptych { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .main-copy h3 { font-size: clamp(28px, 4vw, 38px); margin: 6px 0 8px; letter-spacing: -.04em; line-height: 1.15; }
+    .meta { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag-badge {
+      font-size: 11px; font-weight: 800; padding: 3px 9px;
+      border: 1.5px solid var(--ink); background: var(--paper);
+    }
+    .tag-badge.weather { background: var(--blue); }
+    .tag-badge.mood { background: var(--mint); }
+    .triptych { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
     .mini {
-      border-top: 1px solid #c9c4b8; padding-top: 12px;
+      border: 1.5px solid var(--ink); background: var(--paper); padding: 13px 14px;
       font-size: 14px; line-height: 1.6;
     }
-    .mini b { display: block; color: var(--orange); font-size: 11px; letter-spacing: .08em; }
-    .side-card { padding: 14px; display: flex; flex-direction: column; }
-    .side-image { height: 210px; overflow: hidden; border: 1px solid var(--ink); background: var(--blue); }
-    .side-card h3 { margin: 16px 0 6px; font-size: 22px; }
-    .side-card p { color: var(--muted); line-height: 1.7; font-size: 13px; margin: 0 0 14px; }
+    .mini b { display: block; color: var(--orange); font-size: 11px; letter-spacing: .08em; margin-bottom: 4px; }
+
+    .side-card { padding: 16px; display: flex; flex-direction: column; }
+    .side-image { height: 205px; overflow: hidden; border: 2px solid var(--ink); background: var(--blue); }
+    .side-card h3 { margin: 16px 0 6px; font-size: 22px; letter-spacing: -.02em; }
+    .side-card p { color: #3d3b35; line-height: 1.75; font-size: 13.5px; margin: 0 0 14px; }
     .side-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .save {
-      border: 1.5px solid var(--ink); background: transparent; padding: 9px 13px;
-      font-weight: 800; font-size: 13px;
+      border: 1.5px solid var(--ink); background: var(--paper); padding: 9px 13px;
+      font-weight: 800; font-size: 13px; box-shadow: 2px 2px 0 var(--ink);
+      transition: transform .1s, background .12s;
     }
+    .save:hover { transform: translate(1px, 1px); }
     .save.saved { background: var(--blue); }
+    .share-status {
+      font-size: 12px; font-weight: 800; color: #167c46; min-height: 18px; margin-top: 8px;
+    }
     .saved-list {
-      margin-top: 18px; padding-top: 14px; border-top: 1px dashed #aaa397;
+      margin-top: 14px; padding-top: 14px; border-top: 1.5px dashed #aaa397;
       font-size: 13px; line-height: 1.6;
     }
     .saved-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .text-link {
       border: 0; background: transparent; color: var(--muted); font-size: 12px;
-      text-decoration: underline; padding: 0;
+      text-decoration: underline; padding: 0; font-weight: 700;
     }
     .saved-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .saved-chip {
       display: inline-flex; align-items: center; gap: 6px;
-      border: 1px solid var(--ink); background: var(--paper); padding: 4px 8px; font-size: 12px;
+      border: 1.5px solid var(--ink); background: var(--paper); padding: 4px 9px; font-size: 12px;
+      box-shadow: 2px 2px 0 var(--ink);
     }
-    .saved-chip-name {
-      border: 0; background: transparent; padding: 0; font-weight: 700; color: var(--ink);
-    }
+    .saved-chip-name { border: 0; background: transparent; padding: 0; font-weight: 800; color: var(--ink); }
     .saved-chip-name:hover { color: var(--orange); }
-    .saved-chip-del {
-      border: 0; background: transparent; padding: 0 2px; color: var(--muted); font-weight: 900;
-    }
+    .saved-chip-del { border: 0; background: transparent; padding: 0 2px; color: var(--muted); font-weight: 900; }
     .saved-chip-del:hover { color: var(--orange); }
 
-    /* 管理行程庫面板 */
+    /* Plan Manager */
     .manager-section {
-      margin-top: 44px; border: 2px solid var(--ink); background: var(--card); padding: 24px;
+      margin-top: 44px; border: 2.5px solid var(--ink); background: var(--card);
+      padding: 24px; box-shadow: 6px 6px 0 var(--ink);
     }
     .manager-section[hidden] { display: none; }
     .manager-top {
@@ -158,10 +249,8 @@
       flex-wrap: wrap; padding-bottom: 14px; border-bottom: 2px solid var(--ink);
     }
     .manager-top p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
-    .manager-grid {
-      display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; margin-top: 20px;
-    }
-    .form-box, .list-box { border: 1.5px solid var(--ink); padding: 18px; background: var(--paper); }
+    .manager-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; margin-top: 20px; }
+    .form-box, .list-box { border: 2px solid var(--ink); padding: 18px; background: var(--paper); }
     .form-box h3, .list-box h3 { margin: 0 0 14px; font-size: 18px; }
     .form-row { margin-bottom: 12px; }
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -173,45 +262,71 @@
     .form-textarea { min-height: 64px; resize: vertical; }
     .form-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
     .btn-primary {
-      border: 0; background: var(--orange); color: white; padding: 10px 16px;
+      border: 2px solid var(--ink); background: var(--orange); color: white; padding: 10px 16px;
       font-weight: 900; font-size: 14px; box-shadow: 3px 3px 0 var(--ink);
     }
     .btn-secondary {
       border: 1.5px solid var(--ink); background: var(--card); color: var(--ink);
-      padding: 9px 14px; font-weight: 800; font-size: 13px;
+      padding: 9px 14px; font-weight: 800; font-size: 13px; box-shadow: 2px 2px 0 var(--ink);
     }
-    .form-msg { font-size: 13px; font-weight: 700; color: var(--orange); min-height: 20px; margin-top: 8px; }
-    .plan-items { display: flex; flex-direction: column; gap: 10px; max-height: 540px; overflow-y: auto; }
+    .form-msg { font-size: 13px; font-weight: 800; color: var(--orange); min-height: 20px; margin-top: 8px; }
+    .plan-items { display: flex; flex-direction: column; gap: 10px; max-height: 560px; overflow-y: auto; }
     .plan-item {
       border: 1.5px solid var(--ink); background: var(--card); padding: 12px 14px;
       display: flex; justify-content: space-between; align-items: start; gap: 12px;
+      box-shadow: 3px 3px 0 var(--ink);
     }
     .plan-item-title { font-weight: 900; font-size: 15px; }
-    .plan-item-meta { color: var(--muted); font-size: 12px; margin-top: 3px; line-height: 1.5; }
+    .plan-item-meta { color: var(--muted); font-size: 12px; margin-top: 4px; line-height: 1.55; }
     .plan-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .mini-btn {
-      border: 1px solid var(--ink); background: transparent; padding: 4px 9px;
-      font-size: 12px; font-weight: 700;
+      border: 1.5px solid var(--ink); background: var(--paper); padding: 4px 9px;
+      font-size: 12px; font-weight: 800;
     }
     .mini-btn:hover { background: var(--blue); }
     .mini-btn.danger:hover { background: var(--orange); color: white; }
 
+    /* Version / Changelog Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(29, 29, 26, 0.55);
+      display: grid; place-items: center; padding: 20px; z-index: 50;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-card {
+      max-width: 620px; width: 100%; border: 2.5px solid var(--ink); background: var(--card);
+      padding: 24px; box-shadow: 8px 8px 0 var(--ink); max-height: 85vh; overflow-y: auto;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      border-bottom: 2px solid var(--ink); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .modal-head h2 { font-size: 22px; }
+    .release-list { display: flex; flex-direction: column; gap: 14px; }
+    .release-item {
+      border: 1.5px solid var(--ink); background: var(--paper); padding: 14px;
+    }
+    .release-item.current { background: #fff4d1; }
+    .release-ver {
+      display: inline-block; font-weight: 900; font-size: 12px; padding: 3px 8px;
+      border: 1.5px solid var(--ink); background: var(--butter); margin-bottom: 6px;
+    }
+    .release-item ul { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.65; }
+
     .foot {
       display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       margin: 48px 0 12px; padding-top: 14px; border-top: 2px solid var(--ink);
-      color: var(--muted); font-size: 12px;
+      color: var(--muted); font-size: 12px; font-weight: 700;
     }
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; padding-top: 34px; }
-      .hero-sticker { justify-self: start; width: 190px; }
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; padding-top: 30px; }
+      .hero-visual { justify-self: start; width: 240px; }
       .panel { grid-template-columns: 1fr 1fr; }
       .go { width: 100%; }
       .result-grid, .manager-grid { grid-template-columns: 1fr; }
       .main-image { height: 260px; }
     }
     @media (max-width: 520px) {
-      .wrap { padding: 16px; }
-      .top-note { display: none; }
+      .wrap { padding: 14px; }
       .panel { grid-template-columns: 1fr; }
       .results-head { align-items: start; flex-direction: column; }
       .triptych, .form-row-2 { grid-template-columns: 1fr; }
@@ -222,24 +337,45 @@
 <body>
   <main class="wrap">
     <header>
-      <div class="brand"><span class="brand-mark">?</span> 不要想了，出發吧</div>
+      <div class="brand">
+        <span class="brand-mark">?</span>
+        <div>
+          不要想了，出發吧
+          <span class="brand-sub">DECISION ZINE · AMANDA11533127</span>
+        </div>
+      </div>
       <div class="header-actions">
-        <span class="top-note">A LITTLE HELP FOR YOUR BIG DECISIONS · 2026</span>
+        <button type="button" class="version-btn" id="openChangelogBtn">
+          <span class="live-dot" aria-hidden="true"></span>
+          v2.0 · 更新紀錄
+        </button>
         <button type="button" class="outline-btn" id="toggleManagerHeader">⚙ 管理行程庫</button>
       </div>
     </header>
 
     <section class="hero">
       <div>
-        <div class="eyebrow">天氣 × 預算 × 今日心情</div>
+        <div class="hero-tag-row">
+          <span class="eyebrow">天氣 × 預算 × 今日心情</span>
+          <span class="issue-chip">ISSUE 02 · LIVE BUILD v2.0</span>
+        </div>
         <h1>今天<br />去哪<span>？</span></h1>
-        <p class="intro">把「不知道要幹嘛」交給我。選好天氣、預算和心情，抽一張今日行程卡——去哪裡、吃什麼、穿什麼，一次決定；也可以自己新增或編輯私房行程。</p>
+        <p class="intro">把「不知道要幹嘛」交給我。選好天氣、預算和心情，抽一張今日行程卡——去哪裡、吃什麼、穿什麼，一次決定；還能新增編輯你的私房行程並一鍵分享給朋友。</p>
       </div>
-      <div class="hero-sticker">
-        <img id="heroStickerImg" src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=85" alt="色彩鮮明的城市建築">
+      <div class="hero-visual">
+        <div class="sticker-top">2026 EDITION ✦</div>
+        <div class="hero-sticker">
+          <img id="heroStickerImg" src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=85" alt="色彩鮮明的城市建築">
+        </div>
         <div class="sticker-text">NO MORE「隨便」</div>
       </div>
     </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        WEATHER × BUDGET × MOOD <span>✦</span> 拒絕選擇障礙 <span>✦</span> 新增與編輯你的私房行程 <span>✦</span> 一鍵複製今日提案 <span>✦</span> V2.0 EDITORIAL UPDATE <span>✦</span> WEATHER × BUDGET × MOOD <span>✦</span> 拒絕選擇障礙
+      </div>
+    </div>
 
     <section class="panel" aria-label="選擇條件">
       <div>
@@ -277,15 +413,17 @@
     </section>
 
     <section class="result-grid" aria-live="polite">
-      <article class="main-card">
+      <article class="main-card" id="mainCard">
         <div class="main-image">
           <img id="placeImage" src="" alt="">
           <div class="number" id="cardBadge">TODAY'S PICK ✦</div>
+          <div class="cost-stamp" id="costStamp">NT$ 350</div>
         </div>
         <div class="main-copy">
           <div class="eyebrow" id="placeType">DESTINATION</div>
           <h3 id="placeName"></h3>
           <div class="meta" id="placeMeta"></div>
+          <div class="tag-row" id="planTags"></div>
           <div class="triptych">
             <div class="mini"><b>吃什麼 / EAT</b><span id="food"></span></div>
             <div class="mini"><b>穿什麼 / WEAR</b><span id="wear"></span></div>
@@ -298,8 +436,10 @@
         <p id="reason"></p>
         <div class="side-actions">
           <button type="button" class="save" id="save">♡ 收藏這個行程</button>
+          <button type="button" class="outline-btn" id="copyPlanBtn">📋 複製分享</button>
           <button type="button" class="outline-btn" id="editCurrentBtn">✎ 編輯這筆</button>
         </div>
+        <div class="share-status" id="shareStatus" role="status"></div>
         <div class="saved-list">
           <div class="saved-head">
             <b>我的收藏（點擊可查看）</b>
@@ -402,15 +542,54 @@
 
     <footer class="foot">
       <span>一個幫你停止猶豫的小工具 · 今天去哪？</span>
-      <span>Prototype 02 · 支援行程新增／編輯／刪除與收藏管理</span>
+      <span>目前線上版本：v2.0（與 GitHub main 分支自動同步）</span>
     </footer>
   </main>
+
+  <!-- 版本演進與改善紀錄彈窗 -->
+  <div class="modal-backdrop" id="changelogModal" role="dialog" aria-modal="true" aria-labelledby="changelogTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">VERSION HISTORY · 改善進度紀錄</div>
+          <h2 id="changelogTitle">網站版本演進一覽</h2>
+        </div>
+        <button type="button" class="btn-secondary" id="closeChangelogBtn">✕ 關閉</button>
+      </div>
+      <div class="release-list">
+        <div class="release-item current">
+          <span class="release-ver">v2.0 · 目前版本（視覺與互動升級）</span>
+          <ul>
+            <li>升級雜誌海報風排版：加入網點紙張紋理、硬邊立體陰影、滾動跑馬燈與抽卡動態。</li>
+            <li>新增「📋 複製分享」一鍵複製今日提案卡文字給朋友。</li>
+            <li>主卡片直接顯示適用天氣／心情標籤與價格貼紙，修復小螢幕圓框標籤裁切問題。</li>
+            <li>新增本版次更新紀錄視窗，讓老師能直接核對目前網站版次與每次改善內容。</li>
+          </ul>
+        </div>
+        <div class="release-item">
+          <span class="release-ver">v1.1 · 資料管理與收藏升級</span>
+          <ul>
+            <li>新增「⚙ 管理行程庫」面板，支援完整新增、編輯、刪除自訂行程與恢復預設 7 筆資料（`localStorage` 持久化）。</li>
+            <li>升級「我的收藏」為可點擊切換與單筆移除 `×` 標籤，並加入圖片載入失敗備援 SVG。</li>
+            <li>即時顯示符合預算與條件的行程數量提示。</li>
+          </ul>
+        </div>
+        <div class="release-item">
+          <span class="release-ver">v1.0 · 初版核心功能上線</span>
+          <ul>
+            <li>完成天氣、預算、心情三條件篩選與隨機行程抽籤功能。</li>
+            <li>提供 7 筆預設行程、吃什麼／穿什麼建議與基本收藏清單。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const STORAGE_PLANS_KEY = "customPlans_v1";
     const STORAGE_SAVED_KEY = "savedPlans";
 
-    const weatherLabels = { sunny: "晴天", cloudy: "陰天", rainy: "下雨", cool: "涼爽" };
+    const weatherLabels = { sunny: "☀️ 晴天", cloudy: "☁️ 陰天", rainy: "🌧️ 下雨", cool: "🧥 涼爽" };
     const moodLabels = { chill: "想放空", adventure: "想探險", foodie: "想吃好料", social: "想熱鬧" };
 
     const defaultPlans = [
@@ -510,8 +689,8 @@
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
         <rect width="800" height="500" fill="#a9dce1"/>
         <circle cx="640" cy="120" r="95" fill="#f15b36"/>
-        <rect x="60" y="340" width="680" height="90" fill="#f5f0e7" stroke="#20201d" stroke-width="6"/>
-        <text x="90" y="398" font-family="sans-serif" font-size="34" font-weight="900" fill="#20201d">${safe}</text>
+        <rect x="60" y="310" width="680" height="90" fill="#f4efe4" stroke="#1d1d1a" stroke-width="6"/>
+        <text x="90" y="368" font-family="sans-serif" font-size="34" font-weight="900" fill="#1d1d1a">${safe}</text>
       </svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
@@ -564,6 +743,30 @@
       saveBtn.textContent = isSaved ? "✓ 已收藏（點擊取消）" : "♡ 收藏這個行程";
     }
 
+    function animateMainCard() {
+      const card = document.getElementById("mainCard");
+      card.classList.remove("card-pop");
+      void card.offsetWidth;
+      card.classList.add("card-pop");
+    }
+
+    function renderPlanTags(plan) {
+      const tagRow = document.getElementById("planTags");
+      tagRow.innerHTML = "";
+      (plan.weather || []).forEach(w => {
+        const span = document.createElement("span");
+        span.className = "tag-badge weather";
+        span.textContent = weatherLabels[w] || w;
+        tagRow.appendChild(span);
+      });
+      (plan.moods || []).forEach(m => {
+        const span = document.createElement("span");
+        span.className = "tag-badge mood";
+        span.textContent = moodLabels[m] || m;
+        tagRow.appendChild(span);
+      });
+    }
+
     function renderPlanCard(plan, badgeText = "TODAY'S PICK ✦") {
       if (!plan) return;
       currentPlan = plan;
@@ -579,13 +782,17 @@
       detailImg.alt = plan.name;
 
       document.getElementById("cardBadge").textContent = badgeText;
+      document.getElementById("costStamp").textContent = `NT$ ${Number(plan.cost).toLocaleString()}`;
       document.getElementById("placeType").textContent = plan.type || "CUSTOM PLAN";
       document.getElementById("placeName").textContent = plan.name;
       document.getElementById("placeMeta").textContent = `預估花費 NT$ ${Number(plan.cost).toLocaleString()}　·　目前預算上限 NT$ ${limit.toLocaleString()}`;
       document.getElementById("food").textContent = plan.food || "自由決定今天的美食！";
       document.getElementById("wear").textContent = plan.wear || "依氣溫選擇舒適好走的穿搭。";
       document.getElementById("reason").textContent = plan.detail || "這是你加入行程庫的精選提案。";
+      document.getElementById("shareStatus").textContent = "";
+      renderPlanTags(plan);
       updateSaveButtonState();
+      animateMainCard();
     }
 
     function drawPlan() {
@@ -699,10 +906,44 @@
       showSaved();
     });
 
+    document.getElementById("copyPlanBtn").addEventListener("click", async () => {
+      if (!currentPlan) return;
+      const summary = [
+        `【今天去哪？】${currentPlan.name}（${currentPlan.type}）`,
+        `預估花費：NT$ ${currentPlan.cost}`,
+        `吃什麼：${currentPlan.food}`,
+        `穿什麼：${currentPlan.wear}`,
+        `推薦理由：${currentPlan.detail}`
+      ].join("\n");
+      const statusEl = document.getElementById("shareStatus");
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(summary);
+          statusEl.textContent = "✓ 已複製今日提案文字，可以直接貼給朋友！";
+        } else {
+          statusEl.textContent = `提案摘要：${currentPlan.name}（NT$ ${currentPlan.cost}）`;
+        }
+      } catch (_) {
+        statusEl.textContent = `提案摘要：${currentPlan.name}（NT$ ${currentPlan.cost}）`;
+      }
+    });
+
     document.getElementById("clearSavedBtn").addEventListener("click", () => {
       saveSavedNames([]);
       updateSaveButtonState();
       showSaved();
+    });
+
+    // 版本更新紀錄彈窗
+    const changelogModal = document.getElementById("changelogModal");
+    document.getElementById("openChangelogBtn").addEventListener("click", () => {
+      changelogModal.hidden = false;
+    });
+    document.getElementById("closeChangelogBtn").addEventListener("click", () => {
+      changelogModal.hidden = true;
+    });
+    changelogModal.addEventListener("click", e => {
+      if (e.target === changelogModal) changelogModal.hidden = true;
     });
 
     // 行程管理面板邏輯（CRUD）
@@ -726,7 +967,7 @@
     document.getElementById("closeManagerBtn").addEventListener("click", () => setManagerOpen(false));
 
     function showFormMsg(text, isSuccess = true) {
-      formMsgEl.style.color = isSuccess ? "#20201d" : "#f15b36";
+      formMsgEl.style.color = isSuccess ? "#1d1d1a" : "#f15b36";
       formMsgEl.textContent = text;
     }
 
@@ -824,7 +1065,6 @@
           plans[idx] = updated;
           savePlans(plans);
 
-          // 若舊名稱有在收藏中，同步更新收藏名稱
           if (oldName !== name) {
             const nextSaved = loadSavedNames().map(item => (item === oldName ? name : item));
             saveSavedNames(nextSaved);
