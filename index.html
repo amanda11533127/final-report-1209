@@ -12,6 +12,7 @@
       --blue: #a9dce1;
       --line: #20201d;
       --muted: #716f67;
+      --card: #fffaf1;
     }
     * { box-sizing: border-box; }
     body {
@@ -20,11 +21,11 @@
       color: var(--ink);
       font-family: "Noto Sans TC", "PingFang TC", sans-serif;
     }
-    button, input { font: inherit; }
+    button, input, textarea, select { font: inherit; }
     button { cursor: pointer; }
     .wrap { max-width: 1180px; margin: auto; padding: 24px; }
     header {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
       border-bottom: 2px solid var(--ink); padding-bottom: 14px;
       font-size: 13px; font-weight: 800; letter-spacing: .08em;
     }
@@ -34,12 +35,20 @@
       background: var(--orange); border-radius: 50%; color: white;
       font-size: 19px; transform: rotate(-12deg);
     }
+    .header-actions { display: flex; align-items: center; gap: 14px; }
     .top-note { color: var(--muted); }
+    .outline-btn {
+      border: 1.5px solid var(--ink); background: var(--card); color: var(--ink);
+      padding: 8px 14px; font-size: 13px; font-weight: 800;
+      box-shadow: 2px 2px 0 var(--ink); transition: transform .12s, box-shadow .12s;
+    }
+    .outline-btn:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+    .outline-btn.active { background: var(--blue); }
     .hero {
       display: grid; grid-template-columns: 1.15fr .85fr; gap: 30px;
-      padding: 50px 0 34px; align-items: end;
+      padding: 46px 0 34px; align-items: end;
     }
-    .eyebrow { color: var(--orange); font-weight: 900; letter-spacing: .12em; }
+    .eyebrow { color: var(--orange); font-weight: 900; letter-spacing: .12em; font-size: 13px; }
     h1 {
       font-size: clamp(52px, 9vw, 106px); line-height: .96;
       letter-spacing: -.08em; margin: 14px 0 18px;
@@ -51,7 +60,7 @@
       border: 2px solid var(--ink); border-radius: 50%; overflow: hidden;
       position: relative; transform: rotate(7deg); background: var(--blue);
     }
-    .hero-sticker img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-sticker img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .sticker-text {
       position: absolute; left: 10px; bottom: 12px; background: var(--orange);
       color: white; padding: 9px 14px; font-weight: 900; transform: rotate(-8deg);
@@ -59,16 +68,16 @@
     .panel {
       border: 2px solid var(--ink); padding: 23px;
       display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 22px;
-      align-items: end; background: #fffaf1;
+      align-items: end; background: var(--card);
     }
     .field-label {
       display: block; font-size: 12px; font-weight: 900;
       letter-spacing: .08em; margin-bottom: 12px;
     }
-    .weather-options, .moods { display: flex; flex-wrap: wrap; gap: 7px; }
+    .weather-options, .moods, .check-pills { display: flex; flex-wrap: wrap; gap: 7px; }
     .pill {
       border: 1.5px solid var(--ink); background: transparent;
-      padding: 8px 11px; border-radius: 99px; font-size: 13px;
+      padding: 8px 11px; border-radius: 99px; font-size: 13px; color: var(--ink);
     }
     .pill.active { color: white; background: var(--ink); }
     .budget-row { display: flex; justify-content: space-between; font-size: 13px; }
@@ -80,17 +89,19 @@
     }
     .go:hover { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
     .results-head {
-      display: flex; justify-content: space-between; align-items: end;
-      margin: 48px 0 18px; border-bottom: 2px solid var(--ink); padding-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: end; gap: 16px;
+      margin: 46px 0 18px; border-bottom: 2px solid var(--ink); padding-bottom: 12px;
     }
     h2 { margin: 0; font-size: 30px; letter-spacing: -.04em; }
+    .results-head-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .results-head p { margin: 0; color: var(--muted); font-size: 13px; }
     .result-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 20px; }
     .main-card, .side-card {
-      border: 2px solid var(--ink); background: #fffaf1; position: relative;
+      border: 2px solid var(--ink); background: var(--card); position: relative;
     }
     .main-image { height: 340px; position: relative; overflow: hidden; background: var(--blue); }
     .main-image img, .side-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .side-image img { object-position: center 75%; filter: saturate(1.06) contrast(1.03); }
     .number {
       position: absolute; top: 14px; left: 14px; background: var(--orange);
       color: white; font-weight: 900; padding: 8px 11px; transform: rotate(-4deg);
@@ -104,38 +115,107 @@
       font-size: 14px; line-height: 1.6;
     }
     .mini b { display: block; color: var(--orange); font-size: 11px; letter-spacing: .08em; }
-    .side-card { padding: 14px; }
-    .side-image { height: 220px; overflow: hidden; border: 1px solid var(--ink); }
+    .side-card { padding: 14px; display: flex; flex-direction: column; }
+    .side-image { height: 210px; overflow: hidden; border: 1px solid var(--ink); background: var(--blue); }
     .side-card h3 { margin: 16px 0 6px; font-size: 22px; }
-    .side-card p { color: var(--muted); line-height: 1.7; font-size: 13px; }
+    .side-card p { color: var(--muted); line-height: 1.7; font-size: 13px; margin: 0 0 14px; }
+    .side-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .save {
       border: 1.5px solid var(--ink); background: transparent; padding: 9px 13px;
-      font-weight: 800;
+      font-weight: 800; font-size: 13px;
     }
     .save.saved { background: var(--blue); }
     .saved-list {
-      margin-top: 20px; padding: 15px 0; border-top: 1px dashed #aaa397;
-      font-size: 13px; line-height: 1.8;
+      margin-top: 18px; padding-top: 14px; border-top: 1px dashed #aaa397;
+      font-size: 13px; line-height: 1.6;
     }
+    .saved-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .text-link {
+      border: 0; background: transparent; color: var(--muted); font-size: 12px;
+      text-decoration: underline; padding: 0;
+    }
+    .saved-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .saved-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--ink); background: var(--paper); padding: 4px 8px; font-size: 12px;
+    }
+    .saved-chip-name {
+      border: 0; background: transparent; padding: 0; font-weight: 700; color: var(--ink);
+    }
+    .saved-chip-name:hover { color: var(--orange); }
+    .saved-chip-del {
+      border: 0; background: transparent; padding: 0 2px; color: var(--muted); font-weight: 900;
+    }
+    .saved-chip-del:hover { color: var(--orange); }
+
+    /* 管理行程庫面板 */
+    .manager-section {
+      margin-top: 44px; border: 2px solid var(--ink); background: var(--card); padding: 24px;
+    }
+    .manager-section[hidden] { display: none; }
+    .manager-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      flex-wrap: wrap; padding-bottom: 14px; border-bottom: 2px solid var(--ink);
+    }
+    .manager-top p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .manager-grid {
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; margin-top: 20px;
+    }
+    .form-box, .list-box { border: 1.5px solid var(--ink); padding: 18px; background: var(--paper); }
+    .form-box h3, .list-box h3 { margin: 0 0 14px; font-size: 18px; }
+    .form-row { margin-bottom: 12px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 5px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; border: 1.5px solid var(--ink); background: var(--card);
+      padding: 8px 10px; font-size: 14px; color: var(--ink);
+    }
+    .form-textarea { min-height: 64px; resize: vertical; }
+    .form-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+    .btn-primary {
+      border: 0; background: var(--orange); color: white; padding: 10px 16px;
+      font-weight: 900; font-size: 14px; box-shadow: 3px 3px 0 var(--ink);
+    }
+    .btn-secondary {
+      border: 1.5px solid var(--ink); background: var(--card); color: var(--ink);
+      padding: 9px 14px; font-weight: 800; font-size: 13px;
+    }
+    .form-msg { font-size: 13px; font-weight: 700; color: var(--orange); min-height: 20px; margin-top: 8px; }
+    .plan-items { display: flex; flex-direction: column; gap: 10px; max-height: 540px; overflow-y: auto; }
+    .plan-item {
+      border: 1.5px solid var(--ink); background: var(--card); padding: 12px 14px;
+      display: flex; justify-content: space-between; align-items: start; gap: 12px;
+    }
+    .plan-item-title { font-weight: 900; font-size: 15px; }
+    .plan-item-meta { color: var(--muted); font-size: 12px; margin-top: 3px; line-height: 1.5; }
+    .plan-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .mini-btn {
+      border: 1px solid var(--ink); background: transparent; padding: 4px 9px;
+      font-size: 12px; font-weight: 700;
+    }
+    .mini-btn:hover { background: var(--blue); }
+    .mini-btn.danger:hover { background: var(--orange); color: white; }
+
     .foot {
-      display: flex; justify-content: space-between; margin: 48px 0 12px;
-      padding-top: 14px; border-top: 2px solid var(--ink);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin: 48px 0 12px; padding-top: 14px; border-top: 2px solid var(--ink);
       color: var(--muted); font-size: 12px;
     }
-    @media (max-width: 800px) {
+    @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; padding-top: 34px; }
       .hero-sticker { justify-self: start; width: 190px; }
       .panel { grid-template-columns: 1fr 1fr; }
       .go { width: 100%; }
-      .result-grid { grid-template-columns: 1fr; }
+      .result-grid, .manager-grid { grid-template-columns: 1fr; }
       .main-image { height: 260px; }
     }
     @media (max-width: 520px) {
       .wrap { padding: 16px; }
       .top-note { display: none; }
       .panel { grid-template-columns: 1fr; }
-      .results-head { align-items: start; gap: 10px; flex-direction: column; }
-      .triptych { grid-template-columns: 1fr; }
+      .results-head { align-items: start; flex-direction: column; }
+      .triptych, .form-row-2 { grid-template-columns: 1fr; }
+      .plan-item { flex-direction: column; }
     }
   </style>
 </head>
@@ -143,17 +223,20 @@
   <main class="wrap">
     <header>
       <div class="brand"><span class="brand-mark">?</span> 不要想了，出發吧</div>
-      <div class="top-note">A LITTLE HELP FOR YOUR BIG DECISIONS · 2026</div>
+      <div class="header-actions">
+        <span class="top-note">A LITTLE HELP FOR YOUR BIG DECISIONS · 2026</span>
+        <button type="button" class="outline-btn" id="toggleManagerHeader">⚙ 管理行程庫</button>
+      </div>
     </header>
 
     <section class="hero">
       <div>
         <div class="eyebrow">天氣 × 預算 × 今日心情</div>
         <h1>今天<br />去哪<span>？</span></h1>
-        <p class="intro">把「不知道要幹嘛」交給我。選好天氣、預算和心情，抽一張今日行程卡——去哪裡、吃什麼、穿什麼，一次決定。</p>
+        <p class="intro">把「不知道要幹嘛」交給我。選好天氣、預算和心情，抽一張今日行程卡——去哪裡、吃什麼、穿什麼，一次決定；也可以自己新增或編輯私房行程。</p>
       </div>
       <div class="hero-sticker">
-        <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=85" alt="色彩鮮明的城市建築">
+        <img id="heroStickerImg" src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=85" alt="色彩鮮明的城市建築">
         <div class="sticker-text">NO MORE「隨便」</div>
       </div>
     </section>
@@ -162,10 +245,10 @@
       <div>
         <span class="field-label">01 / 今天天氣</span>
         <div class="weather-options" id="weatherOptions">
-          <button class="pill active" data-weather="sunny">☀️ 晴天</button>
-          <button class="pill" data-weather="cloudy">☁️ 陰天</button>
-          <button class="pill" data-weather="rainy">🌧️ 下雨</button>
-          <button class="pill" data-weather="cool">🧥 涼爽</button>
+          <button type="button" class="pill active" data-weather="sunny">☀️ 晴天</button>
+          <button type="button" class="pill" data-weather="cloudy">☁️ 陰天</button>
+          <button type="button" class="pill" data-weather="rainy">🌧️ 下雨</button>
+          <button type="button" class="pill" data-weather="cool">🧥 涼爽</button>
         </div>
       </div>
       <div>
@@ -176,25 +259,28 @@
       <div>
         <span class="field-label">03 / 現在的心情</span>
         <div class="moods" id="moods">
-          <button class="pill active" data-mood="chill">想放空</button>
-          <button class="pill" data-mood="adventure">想探險</button>
-          <button class="pill" data-mood="foodie">想吃好料</button>
-          <button class="pill" data-mood="social">想熱鬧</button>
+          <button type="button" class="pill active" data-mood="chill">想放空</button>
+          <button type="button" class="pill" data-mood="adventure">想探險</button>
+          <button type="button" class="pill" data-mood="foodie">想吃好料</button>
+          <button type="button" class="pill" data-mood="social">想熱鬧</button>
         </div>
       </div>
-      <button class="go" id="draw">幫我決定！ ↗</button>
+      <button type="button" class="go" id="draw">幫我決定！ ↗</button>
     </section>
 
     <section class="results-head">
       <div><div class="eyebrow">YOUR RANDOM PLAN</div><h2>今日命定行程</h2></div>
-      <p id="matchText">依照你的條件配對中…</p>
+      <div class="results-head-right">
+        <p id="matchText">依照你的條件配對中…</p>
+        <button type="button" class="outline-btn" id="toggleManager">+ 新增 / 管理行程</button>
+      </div>
     </section>
 
     <section class="result-grid" aria-live="polite">
       <article class="main-card">
         <div class="main-image">
           <img id="placeImage" src="" alt="">
-          <div class="number">TODAY'S PICK ✦</div>
+          <div class="number" id="cardBadge">TODAY'S PICK ✦</div>
         </div>
         <div class="main-copy">
           <div class="eyebrow" id="placeType">DESTINATION</div>
@@ -210,20 +296,126 @@
         <div class="side-image"><img id="detailImage" src="" alt=""></div>
         <h3 id="reasonTitle">為什麼是它？</h3>
         <p id="reason"></p>
-        <button class="save" id="save">♡ 收藏這個行程</button>
-        <div class="saved-list"><b>我的收藏</b><br><span id="savedList">還沒有收藏，遇到喜歡的行程就收下吧。</span></div>
+        <div class="side-actions">
+          <button type="button" class="save" id="save">♡ 收藏這個行程</button>
+          <button type="button" class="outline-btn" id="editCurrentBtn">✎ 編輯這筆</button>
+        </div>
+        <div class="saved-list">
+          <div class="saved-head">
+            <b>我的收藏（點擊可查看）</b>
+            <button type="button" class="text-link" id="clearSavedBtn" hidden>清空全部</button>
+          </div>
+          <div class="saved-chips" id="savedList">還沒有收藏，遇到喜歡的行程就收下吧。</div>
+        </div>
       </aside>
     </section>
 
+    <!-- 行程庫管理面板（新增 / 編輯 / 刪除） -->
+    <section class="manager-section" id="managerSection" aria-label="行程庫管理" hidden>
+      <div class="manager-top">
+        <div>
+          <div class="eyebrow">PLAN MANAGER · 行程資料管理</div>
+          <h2>管理我的行程庫（共 <span id="planCount">0</span> 筆）</h2>
+          <p>可自由新增私房行程、修改預算與建議，或刪除不適合的項目（自動儲存在瀏覽器中）。</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-secondary" id="resetPlansBtn">↺ 恢復預設 7 筆</button>
+          <button type="button" class="btn-secondary" id="closeManagerBtn">✕ 收合面板</button>
+        </div>
+      </div>
+
+      <div class="manager-grid">
+        <form class="form-box" id="planForm">
+          <h3 id="formTitle">＋ 新增一個行程</h3>
+          <input type="hidden" id="editingId" value="" />
+          <div class="form-row form-row-2">
+            <div>
+              <label class="form-label" for="planNameInput">行程名稱 *</label>
+              <input class="form-input" id="planNameInput" type="text" placeholder="例如：大稻埕夕陽散步" required />
+            </div>
+            <div>
+              <label class="form-label" for="planTypeInput">類型標籤</label>
+              <input class="form-input" id="planTypeInput" type="text" placeholder="例如：城市散步" />
+            </div>
+          </div>
+          <div class="form-row form-row-2">
+            <div>
+              <label class="form-label" for="planCostInput">預估花費 (NT$) *</label>
+              <input class="form-input" id="planCostInput" type="number" min="0" max="10000" step="50" value="400" required />
+            </div>
+            <div>
+              <label class="form-label" for="planImagePreset">封面圖片風格</label>
+              <select class="form-select" id="planImagePreset">
+                <option value="photo-1470770841072-f978cf4d019e">河岸與自然風景</option>
+                <option value="photo-1488459716781-31db52582fe9">市集與熱鬧街景</option>
+                <option value="photo-1577083552431-6e5fd01aa342">美術館與展覽空間</option>
+                <option value="photo-1448375240586-882707db888b">森林步道與綠意</option>
+                <option value="photo-1445116572660-236099ec97a0">咖啡館室內時光</option>
+                <option value="photo-1555939594-58d7cb561ad1">夜市美食與小吃</option>
+                <option value="photo-1507842217343-583bb7270b66">書店與安靜閱讀</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <span class="form-label">適合天氣（可複選）*</span>
+            <div class="check-pills" id="formWeatherPills">
+              <button type="button" class="pill active" data-val="sunny">☀️ 晴天</button>
+              <button type="button" class="pill" data-val="cloudy">☁️ 陰天</button>
+              <button type="button" class="pill" data-val="rainy">🌧️ 下雨</button>
+              <button type="button" class="pill" data-val="cool">🧥 涼爽</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <span class="form-label">適合心情（可複選）*</span>
+            <div class="check-pills" id="formMoodPills">
+              <button type="button" class="pill active" data-val="chill">想放空</button>
+              <button type="button" class="pill" data-val="adventure">想探險</button>
+              <button type="button" class="pill" data-val="foodie">想吃好料</button>
+              <button type="button" class="pill" data-val="social">想熱鬧</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="planFoodInput">吃什麼 / EAT</label>
+            <input class="form-input" id="planFoodInput" type="text" placeholder="例如：逛完去吃一碗古早味豆花。" />
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="planWearInput">穿什麼 / WEAR</label>
+            <input class="form-input" id="planWearInput" type="text" placeholder="例如：好走的鞋＋薄防風外套。" />
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="planDetailInput">推薦理由</label>
+            <textarea class="form-textarea" id="planDetailInput" placeholder="為什麼推薦這個行程？"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="submitPlanBtn">＋ 新增到行程庫</button>
+            <button type="button" class="btn-secondary" id="cancelEditBtn" hidden>取消編輯</button>
+          </div>
+          <div class="form-msg" id="formMsg" role="status"></div>
+        </form>
+
+        <div class="list-box">
+          <h3>目前行程清單</h3>
+          <div class="plan-items" id="planListContainer"></div>
+        </div>
+      </div>
+    </section>
+
     <footer class="foot">
-      <span>一個幫你停止猶豫的小工具</span>
-      <span>Prototype 01 · 天氣資料目前為手動選擇</span>
+      <span>一個幫你停止猶豫的小工具 · 今天去哪？</span>
+      <span>Prototype 02 · 支援行程新增／編輯／刪除與收藏管理</span>
     </footer>
   </main>
 
   <script>
-    const plans = [
+    const STORAGE_PLANS_KEY = "customPlans_v1";
+    const STORAGE_SAVED_KEY = "savedPlans";
+
+    const weatherLabels = { sunny: "晴天", cloudy: "陰天", rainy: "下雨", cool: "涼爽" };
+    const moodLabels = { chill: "想放空", adventure: "想探險", foodie: "想吃好料", social: "想熱鬧" };
+
+    const defaultPlans = [
       {
+        id: "default-1",
         name: "河岸散步＋咖啡補給", type: "城市放風",
         weather: ["sunny", "cloudy", "cool"], moods: ["chill", "social"],
         cost: 350, food: "找間河岸咖啡店，點一杯冰拿鐵和甜點。",
@@ -232,6 +424,7 @@
         detail: "步調舒服、花費好控制，很適合想換個空氣又不想排行程的日子。"
       },
       {
+        id: "default-2",
         name: "巷弄市集尋寶", type: "吃吃逛逛",
         weather: ["sunny", "cloudy"], moods: ["adventure", "foodie", "social"],
         cost: 650, food: "從小吃攤開始：鹹食一份，再留胃給甜點。",
@@ -240,6 +433,7 @@
         detail: "邊走邊吃、每個轉角都可能有新發現，適合想要熱鬧感的你。"
       },
       {
+        id: "default-3",
         name: "美術館慢速充電", type: "室內充電",
         weather: ["rainy", "sunny", "cloudy", "cool"], moods: ["chill", "adventure"],
         cost: 500, food: "看完展去附近吃一碗熱湯麵，暖胃又滿足。",
@@ -248,6 +442,7 @@
         detail: "不受天氣影響，還能吸收一點新靈感，適合想安靜探索的時候。"
       },
       {
+        id: "default-4",
         name: "森林步道小探險", type: "自然出走",
         weather: ["sunny", "cloudy", "cool"], moods: ["adventure", "chill"],
         cost: 700, food: "帶瓶水和簡單飯糰，回程再吃一頓好的。",
@@ -256,6 +451,7 @@
         detail: "用一段步道換換腦袋。天氣舒適時出發，記得留意路況和日落時間。"
       },
       {
+        id: "default-5",
         name: "雨天咖啡店躲一下", type: "室內小確幸",
         weather: ["rainy", "cool", "cloudy"], moods: ["chill", "foodie"],
         cost: 450, food: "熱拿鐵配一塊蛋糕，今天的甜點不必分享。",
@@ -264,6 +460,7 @@
         detail: "把雨聲當背景音，找個窗邊座位慢慢吃、慢慢休息。"
       },
       {
+        id: "default-6",
         name: "夜市熱鬧巡禮", type: "夜間覓食",
         weather: ["sunny", "cloudy", "cool"], moods: ["foodie", "social", "adventure"],
         cost: 800, food: "先吃招牌鹹食，再抽一支烤串，最後用甜品收尾。",
@@ -272,6 +469,7 @@
         detail: "選擇多、氣氛滿，最適合胃口和社交電量都在線的日子。"
       },
       {
+        id: "default-7",
         name: "書店＋一人小旅行", type: "安靜探索",
         weather: ["rainy", "sunny", "cloudy", "cool"], moods: ["chill", "adventure"],
         cost: 300, food: "附近找一家小店吃套餐，留點預算買一本書。",
@@ -281,34 +479,117 @@
       }
     ];
 
+    function loadPlans() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_PLANS_KEY) || "null");
+        if (Array.isArray(raw) && raw.length > 0) return raw;
+      } catch (_) {}
+      return defaultPlans.map(p => ({ ...p, weather: [...p.weather], moods: [...p.moods] }));
+    }
+
+    function savePlans(list) {
+      localStorage.setItem(STORAGE_PLANS_KEY, JSON.stringify(list));
+    }
+
+    function loadSavedNames() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_SAVED_KEY) || "[]");
+        return Array.isArray(raw) ? raw : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveSavedNames(list) {
+      localStorage.setItem(STORAGE_SAVED_KEY, JSON.stringify(list));
+    }
+
+    function makeFallbackSvg(label) {
+      const safe = String(label || "TODAY'S PLAN").slice(0, 18)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <rect width="800" height="500" fill="#a9dce1"/>
+        <circle cx="640" cy="120" r="95" fill="#f15b36"/>
+        <rect x="60" y="340" width="680" height="90" fill="#f5f0e7" stroke="#20201d" stroke-width="6"/>
+        <text x="90" y="398" font-family="sans-serif" font-size="34" font-weight="900" fill="#20201d">${safe}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function attachFallback(img, label) {
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = makeFallbackSvg(label);
+      };
+    }
+
+    let plans = loadPlans();
     let weather = "sunny";
     let mood = "chill";
     let currentPlan = plans[0];
     const budget = document.getElementById("budget");
 
-    document.getElementById("weatherOptions").addEventListener("click", e => {
-      const button = e.target.closest("button[data-weather]");
-      if (!button) return;
-      weather = button.dataset.weather;
-      document.querySelectorAll("#weatherOptions .pill").forEach(b => b.classList.toggle("active", b === button));
-    });
-
-    document.getElementById("moods").addEventListener("click", e => {
-      const button = e.target.closest("button[data-mood]");
-      if (!button) return;
-      mood = button.dataset.mood;
-      document.querySelectorAll("#moods .pill").forEach(b => b.classList.toggle("active", b === button));
-    });
-
-    budget.addEventListener("input", () => {
-      document.getElementById("budgetText").textContent = `NT$ ${Number(budget.value).toLocaleString()}`;
-    });
+    attachFallback(document.getElementById("heroStickerImg"), "NO MORE 隨便");
 
     function photo(id, width = 1000) {
+      if (!id) return makeFallbackSvg("TODAY'S PLAN");
+      if (id.startsWith("http://") || id.startsWith("https://") || id.startsWith("data:")) return id;
       return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
     }
 
+    function getMatchSummary() {
+      const limit = Number(budget.value);
+      const withinBudget = plans.filter(p => p.cost <= limit);
+      const exactMatches = withinBudget.filter(p => p.weather.includes(weather) && p.moods.includes(mood));
+      return { limit, withinBudget, exactMatches };
+    }
+
+    function updateMatchHint() {
+      const { limit, withinBudget, exactMatches } = getMatchSummary();
+      const matchTextEl = document.getElementById("matchText");
+      if (exactMatches.length > 0) {
+        matchTextEl.textContent = `預算 NT$ ${limit.toLocaleString()} 內有 ${withinBudget.length} 筆可選（${exactMatches.length} 筆完全符合條件）`;
+      } else if (withinBudget.length > 0) {
+        matchTextEl.textContent = `預算內共有 ${withinBudget.length} 筆行程，將為你挑出最接近條件的提案`;
+      } else {
+        matchTextEl.textContent = `目前預算低於所有行程花費，將顯示最接近的提案（也可調高預算或新增低預算行程）`;
+      }
+    }
+
+    function updateSaveButtonState() {
+      const saved = loadSavedNames();
+      const saveBtn = document.getElementById("save");
+      const isSaved = currentPlan && saved.includes(currentPlan.name);
+      saveBtn.classList.toggle("saved", isSaved);
+      saveBtn.textContent = isSaved ? "✓ 已收藏（點擊取消）" : "♡ 收藏這個行程";
+    }
+
+    function renderPlanCard(plan, badgeText = "TODAY'S PICK ✦") {
+      if (!plan) return;
+      currentPlan = plan;
+      const limit = Number(budget.value);
+      const mainImg = document.getElementById("placeImage");
+      const detailImg = document.getElementById("detailImage");
+
+      attachFallback(mainImg, plan.name);
+      attachFallback(detailImg, plan.type);
+      mainImg.src = photo(plan.image, 1000);
+      mainImg.alt = plan.name;
+      detailImg.src = photo(plan.image, 700);
+      detailImg.alt = plan.name;
+
+      document.getElementById("cardBadge").textContent = badgeText;
+      document.getElementById("placeType").textContent = plan.type || "CUSTOM PLAN";
+      document.getElementById("placeName").textContent = plan.name;
+      document.getElementById("placeMeta").textContent = `預估花費 NT$ ${Number(plan.cost).toLocaleString()}　·　目前預算上限 NT$ ${limit.toLocaleString()}`;
+      document.getElementById("food").textContent = plan.food || "自由決定今天的美食！";
+      document.getElementById("wear").textContent = plan.wear || "依氣溫選擇舒適好走的穿搭。";
+      document.getElementById("reason").textContent = plan.detail || "這是你加入行程庫的精選提案。";
+      updateSaveButtonState();
+    }
+
     function drawPlan() {
+      if (!plans.length) return;
       const limit = Number(budget.value);
       let matches = plans
         .map(plan => ({
@@ -320,45 +601,341 @@
         .filter(item => item.plan.cost <= limit)
         .sort((a, b) => b.score - a.score);
 
-      if (!matches.length) matches = [{ plan: plans.find(p => p.cost <= limit) || plans[0], score: 1 }];
+      if (!matches.length) {
+        const sortedByCost = [...plans].sort((a, b) => a.cost - b.cost);
+        matches = [{ plan: sortedByCost[0], score: 1 }];
+      }
       const bestScore = matches[0].score;
       const top = matches.filter(item => item.score === bestScore);
-      currentPlan = top[Math.floor(Math.random() * top.length)].plan;
+      const picked = top[Math.floor(Math.random() * top.length)].plan;
 
-      document.getElementById("placeImage").src = photo(currentPlan.image);
-      document.getElementById("placeImage").alt = currentPlan.name;
-      document.getElementById("detailImage").src = photo(currentPlan.image, 700);
-      document.getElementById("detailImage").alt = currentPlan.name;
-      document.getElementById("placeType").textContent = currentPlan.type;
-      document.getElementById("placeName").textContent = currentPlan.name;
-      document.getElementById("placeMeta").textContent = `預估花費 NT$ ${currentPlan.cost}　·　符合預算 NT$ ${limit}`;
-      document.getElementById("food").textContent = currentPlan.food;
-      document.getElementById("wear").textContent = currentPlan.wear;
-      document.getElementById("reason").textContent = currentPlan.detail;
-      document.getElementById("matchText").textContent = `符合天氣、心情與預算條件的隨機提案`;
-      document.getElementById("save").classList.remove("saved");
-      document.getElementById("save").textContent = "♡ 收藏這個行程";
+      renderPlanCard(picked, "TODAY'S PICK ✦");
+      updateMatchHint();
     }
+
+    function showSaved() {
+      const saved = loadSavedNames();
+      const container = document.getElementById("savedList");
+      const clearBtn = document.getElementById("clearSavedBtn");
+      container.innerHTML = "";
+      clearBtn.hidden = saved.length === 0;
+
+      if (!saved.length) {
+        container.textContent = "還沒有收藏，遇到喜歡的行程就收下吧。";
+        return;
+      }
+
+      saved.forEach(name => {
+        const chip = document.createElement("span");
+        chip.className = "saved-chip";
+
+        const openBtn = document.createElement("button");
+        openBtn.type = "button";
+        openBtn.className = "saved-chip-name";
+        openBtn.textContent = name;
+        openBtn.title = "切換查看此行程";
+        openBtn.addEventListener("click", () => {
+          const found = plans.find(p => p.name === name);
+          if (found) {
+            renderPlanCard(found, "SAVED PICK ★");
+          } else {
+            showFormMsg("這個收藏行程已從行程庫刪除。", false);
+          }
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "saved-chip-del";
+        delBtn.textContent = "×";
+        delBtn.title = `取消收藏 ${name}`;
+        delBtn.setAttribute("aria-label", `取消收藏 ${name}`);
+        delBtn.addEventListener("click", () => {
+          const next = loadSavedNames().filter(item => item !== name);
+          saveSavedNames(next);
+          updateSaveButtonState();
+          showSaved();
+        });
+
+        chip.appendChild(openBtn);
+        chip.appendChild(delBtn);
+        container.appendChild(chip);
+      });
+    }
+
+    // 篩選條件事件
+    document.getElementById("weatherOptions").addEventListener("click", e => {
+      const button = e.target.closest("button[data-weather]");
+      if (!button) return;
+      weather = button.dataset.weather;
+      document.querySelectorAll("#weatherOptions .pill").forEach(b => b.classList.toggle("active", b === button));
+      updateMatchHint();
+    });
+
+    document.getElementById("moods").addEventListener("click", e => {
+      const button = e.target.closest("button[data-mood]");
+      if (!button) return;
+      mood = button.dataset.mood;
+      document.querySelectorAll("#moods .pill").forEach(b => b.classList.toggle("active", b === button));
+      updateMatchHint();
+    });
+
+    budget.addEventListener("input", () => {
+      document.getElementById("budgetText").textContent = `NT$ ${Number(budget.value).toLocaleString()}`;
+      updateMatchHint();
+    });
 
     document.getElementById("draw").addEventListener("click", drawPlan);
 
     document.getElementById("save").addEventListener("click", () => {
-      let saved = JSON.parse(localStorage.getItem("savedPlans") || "[]");
-      if (!saved.includes(currentPlan.name)) saved.push(currentPlan.name);
-      localStorage.setItem("savedPlans", JSON.stringify(saved));
-      document.getElementById("save").classList.add("saved");
-      document.getElementById("save").textContent = "✓ 已收藏";
+      if (!currentPlan) return;
+      let saved = loadSavedNames();
+      if (saved.includes(currentPlan.name)) {
+        saved = saved.filter(item => item !== currentPlan.name);
+      } else {
+        saved.push(currentPlan.name);
+      }
+      saveSavedNames(saved);
+      updateSaveButtonState();
       showSaved();
     });
 
-    function showSaved() {
-      const saved = JSON.parse(localStorage.getItem("savedPlans") || "[]");
-      document.getElementById("savedList").textContent =
-        saved.length ? saved.join("　／　") : "還沒有收藏，遇到喜歡的行程就收下吧。";
+    document.getElementById("clearSavedBtn").addEventListener("click", () => {
+      saveSavedNames([]);
+      updateSaveButtonState();
+      showSaved();
+    });
+
+    // 行程管理面板邏輯（CRUD）
+    const managerSection = document.getElementById("managerSection");
+    const toggleBtn = document.getElementById("toggleManager");
+    const toggleHeaderBtn = document.getElementById("toggleManagerHeader");
+    const formMsgEl = document.getElementById("formMsg");
+
+    function setManagerOpen(open) {
+      managerSection.hidden = !open;
+      toggleBtn.classList.toggle("active", open);
+      toggleHeaderBtn.classList.toggle("active", open);
+      if (open) {
+        renderPlanManagerList();
+        managerSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    toggleBtn.addEventListener("click", () => setManagerOpen(managerSection.hidden));
+    toggleHeaderBtn.addEventListener("click", () => setManagerOpen(managerSection.hidden));
+    document.getElementById("closeManagerBtn").addEventListener("click", () => setManagerOpen(false));
+
+    function showFormMsg(text, isSuccess = true) {
+      formMsgEl.style.color = isSuccess ? "#20201d" : "#f15b36";
+      formMsgEl.textContent = text;
+    }
+
+    function bindMultiPills(containerId) {
+      document.getElementById(containerId).addEventListener("click", e => {
+        const btn = e.target.closest("button[data-val]");
+        if (!btn) return;
+        btn.classList.toggle("active");
+      });
+    }
+    bindMultiPills("formWeatherPills");
+    bindMultiPills("formMoodPills");
+
+    function getSelectedVals(containerId) {
+      return Array.from(document.querySelectorAll(`#${containerId} .pill.active`)).map(b => b.dataset.val);
+    }
+
+    function setSelectedVals(containerId, vals) {
+      document.querySelectorAll(`#${containerId} .pill`).forEach(b => {
+        b.classList.toggle("active", vals.includes(b.dataset.val));
+      });
+    }
+
+    function resetForm() {
+      document.getElementById("editingId").value = "";
+      document.getElementById("formTitle").textContent = "＋ 新增一個行程";
+      document.getElementById("submitPlanBtn").textContent = "＋ 新增到行程庫";
+      document.getElementById("cancelEditBtn").hidden = true;
+      document.getElementById("planForm").reset();
+      document.getElementById("planCostInput").value = "400";
+      setSelectedVals("formWeatherPills", ["sunny"]);
+      setSelectedVals("formMoodPills", ["chill"]);
+      showFormMsg("");
+    }
+
+    function startEditPlan(plan) {
+      setManagerOpen(true);
+      document.getElementById("editingId").value = plan.id;
+      document.getElementById("formTitle").textContent = `✎ 編輯行程：${plan.name}`;
+      document.getElementById("submitPlanBtn").textContent = "✓ 儲存修改";
+      document.getElementById("cancelEditBtn").hidden = false;
+      document.getElementById("planNameInput").value = plan.name;
+      document.getElementById("planTypeInput").value = plan.type || "";
+      document.getElementById("planCostInput").value = plan.cost;
+      document.getElementById("planImagePreset").value = plan.image || "photo-1470770841072-f978cf4d019e";
+      setSelectedVals("formWeatherPills", plan.weather || []);
+      setSelectedVals("formMoodPills", plan.moods || []);
+      document.getElementById("planFoodInput").value = plan.food || "";
+      document.getElementById("planWearInput").value = plan.wear || "";
+      document.getElementById("planDetailInput").value = plan.detail || "";
+      showFormMsg("正在編輯中，修改完成後請按「儲存修改」。");
+    }
+
+    document.getElementById("editCurrentBtn").addEventListener("click", () => {
+      if (currentPlan) startEditPlan(currentPlan);
+    });
+
+    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
+
+    document.getElementById("planForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const editingId = document.getElementById("editingId").value.trim();
+      const name = document.getElementById("planNameInput").value.trim();
+      const type = document.getElementById("planTypeInput").value.trim() || "自訂行程";
+      const cost = Number(document.getElementById("planCostInput").value);
+      const selectedWeather = getSelectedVals("formWeatherPills");
+      const selectedMoods = getSelectedVals("formMoodPills");
+      const image = document.getElementById("planImagePreset").value;
+      const food = document.getElementById("planFoodInput").value.trim() || "附近找一間順眼的小店坐下來吃點東西。";
+      const wear = document.getElementById("planWearInput").value.trim() || "舒服好走的鞋與適合當日氣溫的穿搭。";
+      const detail = document.getElementById("planDetailInput").value.trim() || "加入自己的口袋名單，隨時抽出來就不怕選擇障礙！";
+
+      if (!name) {
+        showFormMsg("請輸入行程名稱。", false);
+        return;
+      }
+      if (!Number.isFinite(cost) || cost < 0) {
+        showFormMsg("請輸入有效的預估花費金額。", false);
+        return;
+      }
+      if (!selectedWeather.length || !selectedMoods.length) {
+        showFormMsg("請至少各選一個適合天氣與心情標籤。", false);
+        return;
+      }
+
+      if (editingId) {
+        const idx = plans.findIndex(p => p.id === editingId);
+        if (idx !== -1) {
+          const oldName = plans[idx].name;
+          const updated = {
+            ...plans[idx],
+            name, type, cost, weather: selectedWeather, moods: selectedMoods,
+            image, food, wear, detail
+          };
+          plans[idx] = updated;
+          savePlans(plans);
+
+          // 若舊名稱有在收藏中，同步更新收藏名稱
+          if (oldName !== name) {
+            const nextSaved = loadSavedNames().map(item => (item === oldName ? name : item));
+            saveSavedNames(nextSaved);
+            showSaved();
+          }
+          if (currentPlan && currentPlan.id === editingId) {
+            renderPlanCard(updated, "UPDATED ★");
+          }
+          resetForm();
+          showFormMsg(`已更新行程「${name}」！`);
+        }
+      } else {
+        const created = {
+          id: `custom-${Date.now()}`,
+          name, type, cost, weather: selectedWeather, moods: selectedMoods,
+          image, food, wear, detail
+        };
+        plans.unshift(created);
+        savePlans(plans);
+        resetForm();
+        renderPlanCard(created, "NEW PLAN ✦");
+        showFormMsg(`已新增行程「${name}」，並幫你預覽在上方！`);
+      }
+
+      renderPlanManagerList();
+      updateMatchHint();
+    });
+
+    document.getElementById("resetPlansBtn").addEventListener("click", () => {
+      plans = defaultPlans.map(p => ({ ...p, weather: [...p.weather], moods: [...p.moods] }));
+      savePlans(plans);
+      resetForm();
+      renderPlanManagerList();
+      drawPlan();
+      showFormMsg("已恢復為預設 7 筆示範行程。");
+    });
+
+    function renderPlanManagerList() {
+      const container = document.getElementById("planListContainer");
+      document.getElementById("planCount").textContent = String(plans.length);
+      container.innerHTML = "";
+
+      plans.forEach(plan => {
+        const item = document.createElement("div");
+        item.className = "plan-item";
+
+        const info = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "plan-item-title";
+        title.textContent = `${plan.name} · NT$ ${Number(plan.cost).toLocaleString()}`;
+
+        const meta = document.createElement("div");
+        meta.className = "plan-item-meta";
+        const wText = (plan.weather || []).map(w => weatherLabels[w] || w).join("、");
+        const mText = (plan.moods || []).map(m => moodLabels[m] || m).join("、");
+        meta.textContent = `${plan.type || "行程"} ｜ 天氣：${wText} ｜ 心情：${mText}`;
+
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const actions = document.createElement("div");
+        actions.className = "plan-item-actions";
+
+        const viewBtn = document.createElement("button");
+        viewBtn.type = "button";
+        viewBtn.className = "mini-btn";
+        viewBtn.textContent = "預覽";
+        viewBtn.addEventListener("click", () => renderPlanCard(plan, "PREVIEW ✦"));
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "mini-btn";
+        editBtn.textContent = "編輯";
+        editBtn.addEventListener("click", () => startEditPlan(plan));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "mini-btn danger";
+        delBtn.textContent = "刪除";
+        delBtn.addEventListener("click", () => {
+          if (plans.length <= 1) {
+            showFormMsg("至少要保留 1 筆行程才能進行抽籤喔！", false);
+            return;
+          }
+          plans = plans.filter(p => p.id !== plan.id);
+          savePlans(plans);
+
+          const nextSaved = loadSavedNames().filter(name => name !== plan.name);
+          saveSavedNames(nextSaved);
+          showSaved();
+
+          if (document.getElementById("editingId").value === plan.id) resetForm();
+          if (currentPlan && currentPlan.id === plan.id) drawPlan();
+          renderPlanManagerList();
+          updateMatchHint();
+          showFormMsg(`已刪除行程「${plan.name}」。`);
+        });
+
+        actions.appendChild(viewBtn);
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        item.appendChild(info);
+        item.appendChild(actions);
+        container.appendChild(item);
+      });
     }
 
     drawPlan();
     showSaved();
+    renderPlanManagerList();
   </script>
 </body>
 </html>
